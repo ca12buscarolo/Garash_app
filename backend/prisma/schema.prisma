@@ -1,0 +1,62 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum role {
+  artist
+  listener
+}
+
+enum status {
+  pending
+  approved
+  rejected
+}
+
+model Profile {
+  id         String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name       String       @db.Text
+  birth_date DateTime     @db.Date
+  zone       String       @db.Text
+  role       role
+  tracks     Track[]
+  reviews    Review[]
+
+  @@map("profiles")
+}
+
+model Track {
+  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  artist_id    String      @db.Uuid
+  title        String      @db.Text
+  genre        String      @db.Text
+  zone         String      @db.Text
+  audio_url    String      @db.Text
+  duration_sec Int
+  review_count Int         @default(0)
+  status       status      @default(pending)
+  created_at   DateTime    @default(now()) @db.Timestamptz(6)
+  artist       Profile     @relation(fields: [artist_id], references: [id])
+  reviews      Review[]
+
+  @@map("tracks")
+}
+
+model Review {
+  id                String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  track_id          String   @db.Uuid
+  reviewer_id       String   @db.Uuid
+  rating_normalized Int
+  comment           String   @db.Text
+  reviewer_zone     String   @db.Text
+  created_at        DateTime @default(now()) @db.Timestamptz(6)
+  track             Track    @relation(fields: [track_id], references: [id])
+  reviewer          Profile  @relation(fields: [reviewer_id], references: [id])
+
+  @@map("reviews")
+}
