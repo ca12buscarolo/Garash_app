@@ -1,28 +1,26 @@
-import axios from 'axios';
-
-const API_URL = '/api/tracks';
+import api from './api.js';
 
 export const getAll = async () => {
-  const res = await axios.get(API_URL);
+  const res = await api.get('/tracks');
   return res.data.data;
 };
 
 export const getById = async (id) => {
-  const res = await axios.get(`${API_URL}/${id}`);
+  const res = await api.get(`/tracks/${id}`);
   return res.data.data;
 };
 
 export const create = async (track) => {
-  const res = await axios.post(API_URL, track);
+  const res = await api.post('/tracks', track);
   return res.data.data;
 };
 
 export const update = async (id, changes) => {
-  const res = await axios.patch(`${API_URL}/${id}`, changes);
+  const res = await api.patch(`/tracks/${id}`, changes);
   return res.data.data;
 };
 
 export const remove = async (id) => {
-  const res = await axios.delete(`${API_URL}/${id}`);
+  const res = await api.delete(`/tracks/${id}`);
   return res.data.data;
 };
