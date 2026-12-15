@@ -43,28 +43,28 @@ try {
       name: 'Artista demo (profile-01)',
       birth_date: new Date('1990-01-01T00:00:00.000Z'),
       zone: 'El Palomar',
-      role: 'artist',
+      roles: ['artist', 'listener'],
     },
     {
       id: profileIds['profile-03'],
       name: 'Oyente demo (profile-03)',
       birth_date: new Date('1990-01-01T00:00:00.000Z'),
       zone: 'El Palomar',
-      role: 'listener',
+      roles: ['listener'],
     },
     {
       id: profileIds['profile-04'],
       name: 'Oyente demo (profile-04)',
       birth_date: new Date('1990-01-01T00:00:00.000Z'),
       zone: 'Morón',
-      role: 'listener',
+      roles: ['listener'],
     },
     {
       id: profileIds['profile-05'],
       name: 'Oyente demo (profile-05)',
       birth_date: new Date('1990-01-01T00:00:00.000Z'),
       zone: 'Palermo',
-      role: 'listener',
+      roles: ['listener'],
     },
   ];
 

@@ -10,7 +10,7 @@ Modelo auditado para el MVP de descubrimiento musical hiperlocal. `tracks` es la
 | `name` | TEXT | Nombre del perfil |
 | `birth_date` | DATE | La persona debe tener 18 años o más |
 | `zone` | TEXT | Zona de residencia o actividad local |
-| `role` | ENUM | `artist` o `listener` |
+| `roles` | ENUM[] | Uno o ambos valores: `artist`, `listener` |
 
 ## `tracks`
 
@@ -42,6 +42,7 @@ Modelo auditado para el MVP de descubrimiento musical hiperlocal. `tracks` es la
 ## Reglas de negocio
 
 - Solo se registran perfiles de personas mayores de 18 años.
+- Un perfil puede tener ambos roles: `artist` y `listener`.
 - Los fragmentos de audio de los tracks duran entre 30 y 60 segundos, inclusive.
 - Los tracks comienzan en estado `pending`; los estados permitidos son `pending`, `approved` y `rejected`.
 - Una reseña referencia un track existente y un perfil existente.

@@ -25,7 +25,7 @@ export const serializeProfile = (profile) => {
     name: profile.name,
     birth_date: formatDate(profile.birth_date),
     zone: profile.zone,
-    role: profile.role,
+    roles: profile.roles,
   };
 };
 

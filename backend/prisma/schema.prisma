@@ -19,11 +19,11 @@ enum status {
 }
 
 model Profile {
-  id         String       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name       String       @db.Text
-  birth_date DateTime     @db.Date
-  zone       String       @db.Text
-  role       role
+  id         String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name       String   @db.Text
+  birth_date DateTime @db.Date
+  zone       String   @db.Text
+  roles      role[]   @default([listener])
   tracks     Track[]
   reviews    Review[]
 
@@ -31,17 +31,17 @@ model Profile {
 }
 
 model Track {
-  id           String      @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  artist_id    String      @db.Uuid
-  title        String      @db.Text
-  genre        String      @db.Text
-  zone         String      @db.Text
-  audio_url    String      @db.Text
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  artist_id    String   @db.Uuid
+  title        String   @db.Text
+  genre        String   @db.Text
+  zone         String   @db.Text
+  audio_url    String   @db.Text
   duration_sec Int
-  review_count Int         @default(0)
-  status       status      @default(pending)
-  created_at   DateTime    @default(now()) @db.Timestamptz(6)
-  artist       Profile     @relation(fields: [artist_id], references: [id])
+  review_count Int      @default(0)
+  status       status   @default(pending)
+  created_at   DateTime @default(now()) @db.Timestamptz(6)
+  artist       Profile  @relation(fields: [artist_id], references: [id])
   reviews      Review[]
 
   @@map("tracks")
