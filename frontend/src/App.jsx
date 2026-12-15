@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Navigate, NavLink, Outlet, Route, Routes } from 'react-router-dom';
+import DiscoveryShell from './components/DiscoveryShell.jsx';
 import ReviewForm from './components/ReviewForm.jsx';
 import ReviewList from './components/ReviewList.jsx';
 import TrackForm from './components/TrackForm.jsx';
 import TrackList from './components/TrackList.jsx';
+import ArtistProfilePage from './pages/ArtistProfilePage.jsx';
+import BlindDiscoveryPage from './pages/BlindDiscoveryPage.jsx';
+import FeedPage from './pages/FeedPage.jsx';
+import ReviewGatePage from './pages/ReviewGatePage.jsx';
 
 function useSuccessNotice() {
   const [message, setMessage] = useState('');
@@ -119,63 +124,65 @@ function TracksPage() {
   );
 }
 
-function AppLayout() {
-  const navLinkClassName = ({ isActive }) => (
-    `flex min-h-12 flex-1 items-center justify-center gap-space-sm rounded-full px-3 font-label-md text-label-md transition active:scale-[0.97] ${
+function ManagementSection() {
+  const managementLinkClass = ({ isActive }) => (
+    `inline-flex min-h-10 items-center gap-2 rounded-full border px-4 py-2 font-label-md text-label-md transition ${
       isActive
-        ? 'bg-primary-container text-on-primary-container shadow-[0_0_16px_rgba(179,98,23,0.3)]'
-        : 'text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface'
+        ? 'border-primary/50 bg-primary-container/20 text-primary'
+        : 'border-outline-variant/40 bg-surface-container-high text-on-surface-variant'
     }`
   );
 
   return (
-    <div className="min-h-screen bg-background text-on-background">
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.08] bg-surface-container-lowest/90 pt-[env(safe-area-inset-top)] shadow-[0_4px_20px_rgba(0,0,0,0.4)] backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-margin sm:px-margin-tablet">
-          <div>
-            <p className="font-headline-sm text-headline-sm tracking-tight text-on-surface">GARASH</p>
-            <p className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
-              Música local
-            </p>
-          </div>
-          <span className="material-symbols-outlined text-primary-fixed-dim" aria-hidden="true">
-            graphic_eq
-          </span>
+    <section
+      className="mx-auto w-full max-w-[1280px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8"
+      aria-labelledby="management-heading"
+    >
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p className="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Módulo CRUD API</p>
+          <h1
+            id="management-heading"
+            className="mt-1 font-headline-lg-mobile text-headline-lg-mobile text-on-surface sm:font-headline-lg sm:text-headline-lg"
+          >
+            Gestión actual de Garash
+          </h1>
         </div>
-      </header>
-
-      <main className="mx-auto min-h-screen max-w-3xl px-margin pb-32 pt-24 sm:px-margin-tablet">
-        <Outlet />
-      </main>
-
-      <nav
-        className="fixed inset-x-0 bottom-0 z-50 border-t border-white/[0.08] bg-surface-container-lowest/90 px-margin pt-space-sm pb-[calc(0.5rem+env(safe-area-inset-bottom))] backdrop-blur-xl"
-        aria-label="Navegación principal"
-      >
-        <div className="mx-auto flex max-w-md gap-space-sm">
-          <NavLink to="/reviews" className={navLinkClassName}>
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">rate_review</span>
-            <span>Reseñas / Evaluar</span>
+        <nav className="flex flex-wrap gap-2" aria-label="Gestión de tracks y reseñas">
+          <NavLink to="/management/reviews" end className={managementLinkClass}>
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">rate_review</span>
+            Reseñas
           </NavLink>
-          <NavLink to="/tracks" className={navLinkClassName}>
-            <span className="material-symbols-outlined text-[20px]" aria-hidden="true">library_music</span>
-            <span>Tracks / Maquetas</span>
+          <NavLink to="/management/tracks" end className={managementLinkClass}>
+            <span className="material-symbols-outlined text-[18px]" aria-hidden="true">library_music</span>
+            Tracks
           </NavLink>
-        </div>
-      </nav>
-    </div>
+        </nav>
+      </div>
+      <Outlet />
+    </section>
   );
 }
 
 function App() {
   return (
     <Routes>
-      <Route element={<AppLayout />}>
-        <Route index element={<Navigate to="/reviews" replace />} />
-        <Route path="reviews" element={<ReviewsPage />} />
-        <Route path="tracks" element={<TracksPage />} />
-        <Route path="*" element={<Navigate to="/reviews" replace />} />
+      <Route element={<DiscoveryShell />}>
+        <Route index element={<Navigate to="/feed" replace />} />
+        <Route path="feed" element={<FeedPage />} />
+        <Route path="blind-discovery" element={<Navigate to="/blind-discovery/0492" replace />} />
+        <Route path="blind-discovery/:trackId" element={<BlindDiscoveryPage />} />
+        <Route path="artist-profile" element={<ArtistProfilePage />} />
+        <Route element={<ManagementSection />}>
+          <Route path="management/reviews" element={<ReviewsPage />} />
+          <Route path="management/tracks" element={<TracksPage />} />
+        </Route>
+        <Route path="reviews" element={<Navigate to="/management/reviews" replace />} />
+        <Route path="tracks" element={<Navigate to="/management/tracks" replace />} />
+        <Route path="*" element={<Navigate to="/feed" replace />} />
       </Route>
+      <Route path="review-gate" element={<Navigate to="/review-gate/0492" replace />} />
+      <Route path="review-gate/:trackId" element={<ReviewGatePage />} />
     </Routes>
   );
 }
